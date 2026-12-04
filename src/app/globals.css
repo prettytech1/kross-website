@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
+/* ————————————————————————————————————————————
+   KROSS DESIGN TOKENS
+   ———————————————————————————————————————————— */
+@theme {
+  /* Core brand */
+  --color-magenta: #e807f3;
+  --color-magenta-deep: #a3009e; /* accessible magenta for text on light */
+  --color-ink: #0b0a12;
+  --color-ink-2: #12101c;
+  --color-ink-3: #1b1828;
+
+  /* Supporting */
+  --color-violet: #2b1046;
+  --color-violet-2: #46207a;
+  --color-lavender: #c7b9e6;
+  --color-lavender-2: #ece6f7;
+  --color-paper: #f5f3f8;
+  --color-mist: #8c879c;
+  --color-smoke: #5d586c;
+
+  /* Type */
+  --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-3xl: 1800px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5.5rem, 12vw, 11rem);
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ————————————————————————————————————————————
+   TYPE SYSTEM
+   ———————————————————————————————————————————— */
+@utility t-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+@utility t-heading {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 118;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@utility t-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+@utility t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@utility t-lede {
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+/* Fluid display sizes */
+@utility text-hero {
+  font-size: clamp(2.75rem, 9.6vw, 8.75rem);
+}
+@utility text-mega {
+  font-size: clamp(2.2rem, 5.6vw, 6rem);
+}
+@utility text-title {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+}
+
+/* ————————————————————————————————————————————
+   LAYOUT
+   ———————————————————————————————————————————— */
+@utility wrap {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-pad {
+  padding-block: var(--section);
+}
+
+/* Film grain for dark sections — subtle, static, GPU-cheap */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Hairline rules */
+@utility rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.14;
+}
+
+/* ————————————————————————————————————————————
+   MOTION PREFERENCES
+   ———————————————————————————————————————————— */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom cursor only for fine pointers */
+@media (pointer: fine) {
+  .has-custom-cursor [data-cursor] {
+    cursor: none;
+  }
 }
